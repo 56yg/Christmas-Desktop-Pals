@@ -1,0 +1,201 @@
+:root {
+  --green: #0e5a3c;
+  --green-dark: #093a28;
+  --gold: #f2d488;
+  --cream: #fff8e7;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+#snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+}
+.decor-tree { left: 18px; bottom: 8px; width: 150px; height: 210px; }
+.decor-gifts { right: 24px; bottom: 10px; width: 150px; height: 100px; }
+
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 10px 13px, #ffd75e 0 4px, transparent 5px) repeat-x;
+  background-size: 40px 26px;
+  filter: drop-shadow(0 0 6px rgba(255, 205, 90, 0.6));
+  opacity: 0.8;
+}
+
+.pets-layer, .fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.fx-layer { z-index: 70; }
+
+/* ---------- 宠物 ---------- */
+.pet {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  pointer-events: auto;
+  cursor: grab;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+}
+.pet:hover { filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.38)); }
+.pet .art-wrap {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 90%;
+  animation: bob 2.6s ease-in-out infinite;
+}
+.pet svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.pet.dragging { cursor: grabbing; z-index: 60; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.4)); }
+.pet.dragging .art-wrap { animation: none; transform: scale(1.08); }
+
+.eyes-happy, .mouth-happy { display: none; }
+.pet.happy .eyes-normal, .pet.happy .mouth-normal { display: none; }
+.pet.happy .eyes-happy, .pet.happy .mouth-happy { display: inline; }
+
+.pet-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(20, 30, 25, 0.9);
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 18px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: auto;
+}
+.pet:hover .pet-remove { opacity: 1; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+/* ---------- 爱心 / 食物粒子 ---------- */
+.heart, .crumb {
+  position: absolute;
+  pointer-events: none;
+  font-size: 22px;
+  color: #ff6b81;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  animation: floatUp 1.2s ease-out forwards;
+}
+.crumb { color: #f0c27b; font-size: 14px; }
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  20% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), -140px) scale(1.2);
+  }
+}
+
+/* ---------- 控制台 ---------- */
+.panel {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 100;
+  pointer-events: auto;
+  max-width: min(900px, calc(100vw - 40px));
+  background: linear-gradient(180deg, rgba(14, 90, 60, 0.94), rgba(9, 58, 40, 0.94));
+  border: 1px solid rgba(242, 212, 136, 0.65);
+  border-radius: 16px;
+  box-shadow: var(--shadow), inset 0 0 24px rgba(255, 215, 110, 0.15);
+  color: var(--cream);
+  backdrop-filter: blur(8px);
+  padding: 10px 14px;
+}
+
+.panel-head { display: flex; align-items: center; gap: 12px; }
+.panel-head .title { font-weight: 600; letter-spacing: 0.5px; color: var(--gold); }
+.panel-head .status { font-size: 12px; opacity: 0.75; margin-right: auto; }
+.head-actions { display: flex; gap: 6px; }
+
+.icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(242, 212, 136, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cream);
+  font-size: 14px;
+  line-height: 1;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+.panel-body { margin-top: 10px; }
+.panel.collapsed .panel-body { display: none; }
+
+.group { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.group-label { font-size: 12px; opacity: 0.7; width: 30px; flex: none; }
+.pet-add-row, .control-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(242, 212, 136, 0.45);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--cream);
+  font-size: 12px;
+}
+.add-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: var(--gold); }
+.add-btn svg { width: 26px; height: 26px; pointer-events: none; }
+
+.ctl {
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  font-size: 12px;
+}
+.ctl:hover { background: rgba(255, 255, 255, 0.16); }
+.ctl.active {
+  background: rgba(242, 212, 136, 0.22);
+  border-color: var(--gold);
+  color: #fff3cf;
+}
+
+.tip { margin: 8px 0 0; font-size: 11px; opacity: 0.6; }

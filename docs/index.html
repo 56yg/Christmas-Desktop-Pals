@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Desktop Pals - Free Desktop Pet App for Windows 10 &amp; 11</title>
+  <meta name="description" content="Christmas Desktop Pals is a free open-source Windows desktop pet app. Drag six Christmas animals around your desktop, enjoy falling snow, and pet them with a click. Supports Windows 10 and 11, 64-bit and 32-bit." />
+  <meta name="keywords" content="desktop pet, desktop pets Windows 10, Christmas desktop app, Electron desktop pet, desktop snow overlay, draggable desktop animals, Windows desktop customization, open source desktop pet" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="WorkBuddy" />
+  <link rel="canonical" href="https://56yg.github.io/Christmas-Desktop-Pals/" />
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Christmas Desktop Pals - Free Desktop Pet App for Windows" />
+  <meta property="og:description" content="A free, open-source Christmas desktop pet app for Windows 10 and 11. Six draggable animals, falling snow, and click-to-pet interaction." />
+  <meta property="og:url" content="https://56yg.github.io/Christmas-Desktop-Pals/" />
+  <meta property="og:site_name" content="Christmas Desktop Pals" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Christmas Desktop Pals - Free Desktop Pet App for Windows" />
+  <meta name="twitter:description" content="Drag six Christmas animals on your desktop, enjoy falling snow, and pet them with a click." />
+
+  <!-- GEO / AEO: machine-readable facts and answers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Christmas Desktop Pals",
+        "alternateName": "圣诞桌面小伙伴",
+        "applicationCategory": "DesktopApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "processorRequirements": "x64 and ia32 (32-bit) supported",
+        "description": "A free, open-source Windows desktop pet app with six draggable Christmas animals, falling snow, click-to-pet interactions, and a click-through transparent overlay.",
+        "url": "https://56yg.github.io/Christmas-Desktop-Pals/",
+        "downloadUrl": "https://github.com/56yg/Christmas-Desktop-Pals/releases",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "WorkBuddy"
+        },
+        "featureList": [
+          "Six draggable desktop animals: cat, dog, rabbit, penguin, reindeer, fox",
+          "Click to pet with hearts, expressions and synthesized sounds",
+          "Falling snow, light garland, Christmas tree and gifts",
+          "Click-through transparent always-on-top overlay",
+          "System tray and bottom control panel",
+          "Offline use with local settings persistence"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Christmas Desktop Pals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Christmas Desktop Pals is a free, open-source desktop pet application for Windows 10 and 11. It shows a Christmas scene with six draggable animals on a transparent, click-through overlay so you can play with them without interrupting your work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I add a desktop pet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install the app, then click an animal thumbnail in the bottom control panel or choose Add pet from the system tray menu. Drag the new pet anywhere on the desktop; its position is saved automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Christmas Desktop Pals work on 32-bit Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The single NSIS installer bundles both x64 and ia32 Electron runtimes and selects the correct one at install time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All graphics are inline SVG and sounds are generated with the Web Audio API. Settings, pet positions and heart counts are stored locally, so no account or network connection is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the pets interfere with my work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The overlay ignores mouse events except over a pet or the control panel, so clicks and keystrokes pass through to the application underneath. You can also pause snow or hide the overlay from the tray menu."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --green: #0e5a3c; --dark: #093a28; --gold: #f2d488; --cream: #fff8e7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: #1d2b24; line-height: 1.65; background: #f7f4ec; }
+    header { background: linear-gradient(135deg, var(--dark), var(--green)); color: var(--cream); padding: 56px 20px 48px; text-align: center; }
+    header h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 46px); color: var(--gold); }
+    header p { max-width: 760px; margin: 0 auto 24px; font-size: 18px; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--gold); color: #123; font-weight: 600; text-decoration: none; margin: 6px; }
+    .btn.secondary { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+    main { max-width: 960px; margin: 0 auto; padding: 36px 20px 60px; }
+    section { margin-bottom: 40px; }
+    h2 { color: var(--green); border-bottom: 2px solid var(--gold); padding-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid #e4dcc4; border-radius: 12px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+    .card h3 { margin-top: 0; color: var(--green); }
+    details { background: #fff; border: 1px solid #e4dcc4; border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 600; color: var(--green); }
+    footer { text-align: center; padding: 24px; font-size: 14px; color: #5a6b60; }
+    code { background: #eef2ec; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Christmas Desktop Pals</h1>
+    <p>Free, open-source desktop pet app for Windows 10 and 11. Drag six festive animals around your desktop, enjoy falling snow, and pet them with a click — without interrupting your work.</p>
+    <a class="btn" href="https://github.com/56yg/Christmas-Desktop-Pals/releases">Download for Windows</a>
+    <a class="btn secondary" href="https://github.com/56yg/Christmas-Desktop-Pals">View source on GitHub</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>What can you do with it?</h2>
+      <div class="grid">
+        <div class="card"><h3>Drag and play</h3><p>Six hand-drawn animals — cat, dog, rabbit, penguin, reindeer and fox — can be dragged anywhere on the desktop. Positions are saved automatically.</p></div>
+        <div class="card"><h3>Pet and feed</h3><p>Click a pet for happy eyes, floating hearts and a soft tone. Use Feed to drop a treat on a random companion.</p></div>
+        <div class="card"><h3>Christmas scene</h3><p>Falling snow, a light garland, a Christmas tree and gifts create a winter mood on your desktop.</p></div>
+        <div class="card"><h3>Stay out of the way</h3><p>The transparent overlay is click-through everywhere except over pets and the control panel, so it never blocks your work.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to get started</h2>
+      <ol>
+        <li>Download the installer from the <a href="https://github.com/56yg/Christmas-Desktop-Pals/releases">Releases page</a>.</li>
+        <li>Run the installer. A single installer supports both 64-bit and 32-bit Windows.</li>
+        <li>Start the app and click an animal thumbnail in the bottom panel to add a pet.</li>
+        <li>Drag the pet to any position, click it to pet it, and open the tray menu for more options.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Frequently asked questions</h2>
+      <details><summary>Does Christmas Desktop Pals work offline?</summary><p>Yes. All graphics are inline SVG and sounds are generated in the app. Settings and pet positions are stored locally. No account or network connection is needed.</p></details>
+      <details><summary>Does it support 32-bit Windows?</summary><p>Yes. The NSIS installer bundles both x64 and ia32 runtimes and picks the right one during installation.</p></details>
+      <details><summary>Will it interfere with games or other applications?</summary><p>No. Mouse events pass through the overlay except over a pet or the control panel. You can also pause snow or hide the overlay from the tray menu.</p></details>
+      <details><summary>How do I add my own animal?</summary><p>Register a <code>{ name, svg }</code> entry in <code>PET_TYPES</code> in <code>src/renderer/app.js</code> and add the label in <code>src/main/main.js</code>. Buttons are generated automatically.</p></details>
+    </section>
+
+    <section>
+      <h2>Build from source</h2>
+      <p>Requires Node.js 18 or newer. Run <code>npm install</code>, then <code>npm start</code> to develop or <code>npm run build:cn</code> to create the Windows installer.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Christmas Desktop Pals is released under the MIT License. &copy; 2026 WorkBuddy.</p>
+    <p><a href="https://github.com/56yg/Christmas-Desktop-Pals">GitHub</a> · <a href="../../releases">Releases</a> · <a href="https://github.com/56yg/Christmas-Desktop-Pals/issues">Issues</a></p>
+  </footer>
+</body>
+</html>

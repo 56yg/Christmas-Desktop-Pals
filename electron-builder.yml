@@ -1,0 +1,40 @@
+# electron-builder 打包配置
+# 目标：生成包含全部运行时依赖的 Windows 10+ 安装包（NSIS）
+
+appId: com.workbuddy.christmasdesktoppals
+productName: Christmas Desktop Pals
+copyright: Copyright (c) 2026 WorkBuddy
+
+directories:
+  output: dist          # 安装包输出目录
+  buildResources: build # 图标等构建资源目录
+
+files:
+  - "src/**/*"
+  - "package.json"
+  - "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}"
+  - "!**/node_modules/{.bin,.github}"
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - ia32
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 圣诞桌面小伙伴
+  uninstallDisplayName: 圣诞桌面小伙伴
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  artifactName: "ChristmasDesktopPals-Setup-${version}.${ext}"
+  deleteAppDataOnUninstall: false
+
+compression: maximum

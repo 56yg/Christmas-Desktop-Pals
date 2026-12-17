@@ -1,0 +1,24 @@
+{
+  "name": "christmas-desktop-pals",
+  "version": "1.0.0",
+  "description": "圣诞桌面小伙伴 —— 可拖动、可互动的桌面宠物应用",
+  "main": "src/main/main.js",
+  "author": "WorkBuddy",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "icon": "python build/make_icon.py",
+    "dist": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:x64": "electron-builder --win --x64",
+    "build:ia32": "electron-builder --win --ia32",
+    "build:all": "electron-builder --win --x64 --ia32",
+    "build:cn": "node scripts/build.js"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "^26.18.0"
+  }
+}
